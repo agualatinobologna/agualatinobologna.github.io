@@ -17,7 +17,7 @@
    PICTURE: blocchi di colore tenue per ogni data, toccabili
    COLOUR and TYPE: fondo carta chiara, inchiostro scuro, tinte pastello per data; Outfit
    LAYOUT: una colonna calma fino a 720px */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Anton&family=Fredoka:wght@600&family=Montserrat:wght@700;800&display=swap');
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#141214);--ink:light-dark(#1d1b1f,#f1eef2);--sub:light-dark(#5e5a63,#b7b1bb);--line:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.09));--acc:light-dark(#b0244a,#ff8fa3);--warn:light-dark(#8a5a00,#f2c46b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -31,8 +31,47 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system
 h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:0 0 6px;font-weight:500;text-wrap:balance}
 .meta{color:var(--sub);font-size:14px;margin:0}
 </style>
+<style>
+.hb{position:relative;overflow:hidden;max-width:720px;margin:16px auto 0;border-radius:18px;padding:22px 24px 20px;color:#fff;
+ background:radial-gradient(circle at 82% 95%,rgba(255,170,60,.6) 0,rgba(255,90,60,.22) 25%,transparent 50%),radial-gradient(circle at 8% 0%,rgba(255,40,120,.45) 0,transparent 45%),linear-gradient(160deg,#2a0518 0%,#5a0b2b 55%,#1c0410 100%)}
+.hb::before{content:"";position:absolute;inset:0;opacity:.18;background:repeating-conic-gradient(from 0deg at 82% 100%,rgba(255,220,150,.9) 0deg 4deg,transparent 4deg 14deg);-webkit-mask:radial-gradient(circle at 82% 100%,#000 0,transparent 75%);mask:radial-gradient(circle at 82% 100%,#000 0,transparent 75%)}
+.hb>*{position:relative}
+.hb-top{font:700 12px/1 Montserrat,Outfit,sans-serif;letter-spacing:5px;color:#ffd27a;margin-bottom:6px}
+.hb-t{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.95;letter-spacing:2px;margin:0;font-size:clamp(40px,10vw,64px)}
+.hb-s{background:linear-gradient(180deg,#fff3c4,#ffc23d 45%,#ff6a1a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hb-a{color:#ff4f9a;font-size:.6em;vertical-align:.25em}
+.hb-b{display:block;color:#fff;text-shadow:0 0 14px rgba(255,90,170,.85)}
+.hb-c{font:800 clamp(14px,3.6vw,20px)/1 Montserrat,Outfit,sans-serif;letter-spacing:6px;color:#ffd27a;margin-top:8px}
+.hb-cp{position:absolute;right:18px;bottom:0;width:clamp(110px,26vw,170px);height:auto}
+.hb-cp *{fill:#0d0208}
+.top{padding-top:12px}
+.hb-sub{font-family:Fredoka,Outfit,sans-serif;font-weight:600;font-size:clamp(25px,6.6vw,41px);line-height:1.12;text-align:center;margin:4px 0 10px;color:light-dark(#2a0518,#fff3e6);text-wrap:balance}
+.top .meta{text-align:center}
+@media(max-width:760px){.hb{margin:12px 12px 0}}
+@media(max-width:520px){.hb-c{letter-spacing:3px;font-size:13px}.hb-cp{width:96px;right:10px}.hb{padding:18px 18px 16px}}
+</style><div class="hb" role="banner"><div class="hb-top">OGNI SERA SI BALLA</div><h1 class="hb-t"><span class="hb-s">SALSA <span class="hb-a">&amp;</span></span><span class="hb-b">BACHATA</span></h1><div class="hb-c">BOLOGNA E DINTORNI</div><svg class="hb-cp" viewBox="0 0 420 340">
+ <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0310"/><stop offset="1" stop-color="#0d0208"/></linearGradient></defs>
+ <g fill="url(#g)">
+  <!-- lui -->
+  <circle cx="250" cy="42" r="21"/>
+  <path d="M232 66 Q250 60 268 66 L276 150 Q262 158 240 156 Z"/>
+  <path d="M266 72 Q300 70 318 30 L328 36 Q312 88 270 96 Z"/>
+  <path d="M236 74 Q206 92 186 104 L190 114 Q218 104 244 94 Z"/>
+  <path d="M242 150 L232 238 L220 330 L236 330 L254 236 L262 160 Z"/>
+  <path d="M262 152 L282 236 L300 326 L316 324 L298 232 L276 150 Z"/>
+  <!-- lei -->
+  <circle cx="172" cy="78" r="18"/>
+  <path d="M160 64 Q138 60 120 76 Q132 70 152 76 Z"/>
+  <path d="M160 96 Q172 92 184 96 L190 160 L156 160 Z"/>
+  <path d="M182 100 Q200 102 190 110 Z"/>
+  <path d="M162 100 Q130 70 112 40 L104 46 Q124 88 160 116 Z"/>
+  <path d="M156 156 Q100 200 70 250 Q130 236 170 230 Q215 236 262 214 Q220 196 192 156 Z"/>
+  <path d="M160 228 L150 330 L164 330 L176 230 Z"/>
+  <path d="M182 228 L200 322 L214 318 L196 228 Z"/>
+ </g>
+</svg></div>
 <header class="top">
-<h1>Dove si balla salsa e bachata intorno a Bologna</h1>
+<h2 class="hb-sub">Dove si balla salsa e bachata intorno a Bologna</h2>
 <p class="meta">Serate entro circa 100 km, in ordine di data. Tocca una serata per i dettagli. <span id="upd"></span></p>
 </header>
 <style>
