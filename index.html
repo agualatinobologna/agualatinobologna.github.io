@@ -83,13 +83,10 @@ h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:0 0 6px;font-weight:50
 <header class="top">
 <h2 class="hb-sub">Dove si balla Salsa e Bachata intorno a Bologna</h2>
 <p class="meta">Serate entro circa 100 km, in ordine di data. Tocca una serata per i dettagli. <span id="upd"></span></p>
-<div id="inst" hidden>
-<button id="instBtn" type="button">📲 <span id="instTxt">Salva come app</span></button>
-<div id="instHelp" hidden></div>
-</div>
+<div id="acts"><div id="inst" hidden><button id="instBtn" type="button">📲 <span id="instTxt">Salva come app</span></button></div><button id="shBtn" type="button">📤 Condividi</button><div id="instHelp" hidden></div></div>
 </header>
 <style>
-#inst{text-align:center;margin:8px 0 2px}#instTop{text-align:center;max-width:720px;margin:0 auto}#instTop #inst{margin:0 0 6px}
+#acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 2px}#instTop{max-width:720px;margin:0 auto}#instTop #acts{margin:0 0 6px}#shBtn{font:600 13px/1.2 Outfit,system-ui,sans-serif;color:#c2185b;background:transparent;border:1.5px solid #c2185b;border-radius:999px;padding:6px 14px;min-height:34px;cursor:pointer}#instHelp{flex-basis:100%}
 #instBtn{font:600 13px/1.2 Outfit,system-ui,sans-serif;color:#fff;border:0;border-radius:999px;padding:7px 14px;min-height:34px;cursor:pointer;background:linear-gradient(135deg,#c2185b,#ff6a1a)}
 #instBtn:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 #instHelp{max-width:420px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.5;color:var(--ink);background:light-dark(#fff,#221e24);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
@@ -175,15 +172,15 @@ var isAndroid=/Android/.test(ua);
 var onSite=location.hostname==='agualatinobologna.github.io';
 var standalone=false;
 try{standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}catch(e){}
-function done(){try{localStorage.setItem('aguaInst','1')}catch(e){}box.hidden=true}
+function done(){try{localStorage.setItem('aguaInst','1')}catch(e){}box.hidden=true;help.hidden=true}
 var had=false;try{had=localStorage.getItem('aguaInst')==='1'}catch(e){}
 if(standalone){try{localStorage.setItem('aguaInst','1')}catch(e){}return}
 if(had){box.hidden=true;return}
 var deferred=null;
 if(onSite&&'serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function show(){if(!had)box.hidden=false}
-var ph=document.getElementById('pasthd'),top_=document.getElementById('instTop'),hdr=document.querySelector('header.top');
-function place(){if(!ph||!top_||!hdr)return;var t=!ph.hidden;if(t&&box.parentNode!==top_)top_.appendChild(box);else if(!t&&box.parentNode!==hdr)hdr.appendChild(box)}
+var ph=document.getElementById('pasthd'),top_=document.getElementById('instTop'),hdr=document.querySelector('header.top'),acts=document.getElementById('acts');
+function place(){if(!ph||!top_||!hdr||!acts)return;var t=!ph.hidden;if(t&&acts.parentNode!==top_)top_.appendChild(acts);else if(!t&&acts.parentNode!==hdr)hdr.appendChild(acts)}
 if(ph&&window.MutationObserver){new MutationObserver(place).observe(ph,{attributes:true,attributeFilter:['hidden']})}
 place();setTimeout(place,500);setTimeout(place,2000);
 function say(html){help.innerHTML=html;help.hidden=!help.hidden}
@@ -200,5 +197,13 @@ btn.addEventListener('click',function(){
 if(!onSite){txt.textContent='Apri come app'}
 })();
 </script>
+<script>
+(function(){var sh=document.getElementById('shBtn');if(!sh)return;
+sh.addEventListener('click',function(){var u='https://agualatinobologna.github.io/',tx='Dove si balla Salsa e Bachata intorno a Bologna: le serate aggiornate ogni giorno.';
+if(navigator.share){navigator.share({title:'Agua Latino Bologna',text:tx,url:u}).catch(function(){})}
+else{var ok=function(){sh.textContent='✅ Link copiato';setTimeout(function(){sh.textContent='📤 Condividi'},2500)};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){window.prompt('Copia il link:',u)})}else{window.prompt('Copia il link:',u)}}})})();
+</script>
+
 
 </html>
