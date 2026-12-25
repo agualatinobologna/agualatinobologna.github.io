@@ -2,8 +2,17 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Salsa e bachata Bologna</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5a0b2b">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Agua Latino">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Tutte le serate di salsa e bachata intorno a Bologna, giorno per giorno, con orari, prezzi e locandine.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agualatinobologna.github.io/">
@@ -74,7 +83,19 @@ h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:0 0 6px;font-weight:50
 <header class="top">
 <h2 class="hb-sub">Dove si balla Salsa e Bachata intorno a Bologna</h2>
 <p class="meta">Serate entro circa 100 km, in ordine di data. Tocca una serata per i dettagli. <span id="upd"></span></p>
+<div id="inst" hidden>
+<button id="instBtn" type="button">📲 <span id="instTxt">Salva su questo telefono come app</span></button>
+<div id="instHelp" hidden></div>
+</div>
 </header>
+<style>
+#inst{text-align:center;margin:14px 0 4px}
+#instBtn{font:600 16px/1.2 Outfit,system-ui,sans-serif;color:#fff;border:0;border-radius:999px;padding:13px 22px;min-height:46px;cursor:pointer;background:linear-gradient(135deg,#c2185b,#ff6a1a);box-shadow:0 4px 14px rgba(194,24,91,.35)}
+#instBtn:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+#instHelp{max-width:420px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.5;color:var(--ink);background:light-dark(#fff,#221e24);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+#instHelp ol{margin:6px 0 0;padding-left:20px}
+#instHelp li{margin:4px 0}
+</style>
 <style>
 main{max-width:720px;margin:0 auto;padding:8px 12px 48px}
 .grp{border-radius:14px;margin:0 0 10px;padding:2px 8px}
@@ -143,6 +164,34 @@ qi.addEventListener('input',runQ);
 if(P.children.length){const hd=document.getElementById('pasthd');hd.hidden=false;try{history.scrollRestoration='manual'}catch(e){}const go=()=>window.scrollTo(0,hd.getBoundingClientRect().top+window.scrollY);go();setTimeout(go,300);window.addEventListener('load',go);}
 }
 </script>
+<script>
+(function(){
+var SITE='https://agualatinobologna.github.io/';
+var box=document.getElementById('inst'),btn=document.getElementById('instBtn'),txt=document.getElementById('instTxt'),help=document.getElementById('instHelp');
+if(!box||!btn)return;
+var ua=navigator.userAgent||'';
+var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var isAndroid=/Android/.test(ua);
+var onSite=location.hostname==='agualatinobologna.github.io';
+var standalone=false;
+try{standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}catch(e){}
+if(standalone)return;
+var deferred=null;
+if(onSite&&'serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+function show(){box.hidden=false}
+function say(html){help.innerHTML=html;help.hidden=!help.hidden}
+if(isIOS){txt.textContent='Salva su iPhone come app';show()}
+else if(isAndroid){txt.textContent='Salva su questo telefono come app';show()}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;show()});
+window.addEventListener('appinstalled',function(){box.hidden=true;deferred=null});
+btn.addEventListener('click',function(){
+ if(!onSite){window.open(SITE,'_blank','noopener');return}
+ if(deferred){deferred.prompt();deferred.userChoice.finally(function(){deferred=null;box.hidden=true});return}
+ if(isIOS){say('<b>Su iPhone, 3 passaggi:</b><ol><li>Tocca il tasto <b>Condividi</b> (il quadrato con la freccia in su, in basso in Safari).</li><li>Scorri e tocca <b>«Aggiungi alla schermata Home»</b>.</li><li>Tocca <b>«Aggiungi»</b>: trovi l\'icona Agua Latino tra le tue app.</li></ol>');return}
+ say('<b>Su questo telefono:</b><ol><li>Tocca il menu del browser <b>⋮</b> (tre puntini).</li><li>Scegli <b>«Installa app»</b> oppure <b>«Aggiungi a schermata Home»</b>.</li><li>Conferma: trovi l\'icona Agua Latino tra le tue app.</li></ol>')
+});
+if(!onSite){txt.textContent='Apri il sito per salvarlo come app'}
+})();
+</script>
 
 </html>
-</body></html>
