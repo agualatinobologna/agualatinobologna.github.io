@@ -2,8 +2,17 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Salsa e bachata Bologna</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5a0b2b">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Agua Latino">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Tutte le serate di salsa e bachata intorno a Bologna, giorno per giorno, con orari, prezzi e locandine.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agualatinobologna.github.io/">
@@ -166,19 +175,22 @@ var isAndroid=/Android/.test(ua);
 var onSite=location.hostname==='agualatinobologna.github.io';
 var standalone=false;
 try{standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}catch(e){}
-if(standalone)return;
+function done(){try{localStorage.setItem('aguaInst','1')}catch(e){}box.hidden=true}
+var had=false;try{had=localStorage.getItem('aguaInst')==='1'}catch(e){}
+if(standalone){try{localStorage.setItem('aguaInst','1')}catch(e){}return}
+if(had){box.hidden=true;return}
 var deferred=null;
 if(onSite&&'serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
-function show(){box.hidden=false}
+function show(){if(!had)box.hidden=false}
 function say(html){help.innerHTML=html;help.hidden=!help.hidden}
 if(isIOS){txt.textContent='Salva su iPhone come app';show()}
 else if(isAndroid){txt.textContent='Salva su questo telefono come app';show()}
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;show()});
-window.addEventListener('appinstalled',function(){box.hidden=true;deferred=null});
+window.addEventListener('appinstalled',function(){done();deferred=null});
 btn.addEventListener('click',function(){
  if(!onSite){window.open(SITE,'_blank','noopener');return}
- if(deferred){deferred.prompt();deferred.userChoice.finally(function(){deferred=null;box.hidden=true});return}
- if(isIOS){say('<b>Su iPhone, 3 passaggi:</b><ol><li>Tocca il tasto <b>Condividi</b> (il quadrato con la freccia in su, in basso in Safari).</li><li>Scorri e tocca <b>«Aggiungi alla schermata Home»</b>.</li><li>Tocca <b>«Aggiungi»</b>: trovi l\'icona Agua Latino tra le tue app.</li></ol>');return}
+ if(deferred){deferred.prompt();deferred.userChoice.then(function(c){deferred=null;if(c&&c.outcome==='accepted')done()});return}
+ if(isIOS){say('<b>Su iPhone, 3 passaggi:</b><ol><li>Tocca il tasto <b>Condividi</b> (il quadrato con la freccia in su, in basso in Safari).</li><li>Scorri e tocca <b>«Aggiungi alla schermata Home»</b>.</li><li>Tocca <b>«Aggiungi»</b>: trovi l\'icona Agua Latino tra le tue app.</li></ol><button type="button" id="instDone" style="margin-top:8px;padding:8px 14px;border-radius:999px;border:1px solid #c2185b;background:#fff;color:#c2185b;font:600 14px Outfit,system-ui,sans-serif">Fatto, nascondi questo pulsante</button>');var d=document.getElementById('instDone');if(d)d.onclick=done;return}
  say('<b>Su questo telefono:</b><ol><li>Tocca il menu del browser <b>⋮</b> (tre puntini).</li><li>Scegli <b>«Installa app»</b> oppure <b>«Aggiungi a schermata Home»</b>.</li><li>Conferma: trovi l\'icona Agua Latino tra le tue app.</li></ol>')
 });
 if(!onSite){txt.textContent='Apri il sito per salvarlo come app'}
@@ -186,4 +198,3 @@ if(!onSite){txt.textContent='Apri il sito per salvarlo come app'}
 </script>
 
 </html>
-</body></html>
