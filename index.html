@@ -102,7 +102,7 @@ body{padding-top:44px}
 #topBar{position:fixed;top:0;left:0;right:0;height:44px;z-index:9998;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#c2185b,#ff6a1a);box-shadow:0 1px 4px rgba(0,0,0,.3)}
 #topBtn svg{width:34px;height:22px;vertical-align:middle;flex:none} #topBtn .tAr{color:#ffd400;font-size:26px;font-weight:900;line-height:1;vertical-align:middle;text-shadow:0 1px 2px rgba(0,0,0,.35)} #topBtn{letter-spacing:.5px;font:700 18px/1 Outfit,system-ui,sans-serif;color:#fff;background:none;border:0;padding:0 14px;height:44px;cursor:pointer;white-space:nowrap}
 </style>
-<div id="topBar"><button id="topBtn" type="button"><svg viewBox="0 0 36 24" aria-hidden="true"><polygon points="18,2 34,14 24,14 24,22 12,22 12,14 2,14" fill="#ffd400" stroke="#7a5a00" stroke-width="1.2" stroke-linejoin="round"/></svg> TORNA ALL'INIZIO <svg viewBox="0 0 36 24" aria-hidden="true"><polygon points="18,2 34,14 24,14 24,22 12,22 12,14 2,14" fill="#ffd400" stroke="#7a5a00" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
+<div id="topBar"><button id="topBtn" type="button"><svg viewBox="0 0 36 24" aria-hidden="true"><polygon points="18,2 34,14 24,14 24,22 12,22 12,14 2,14" fill="#ffd400" stroke="#7a5a00" stroke-width="1.2" stroke-linejoin="round"/></svg> TORNA ALL'INIZIO <svg style="transform:rotate(180deg)" viewBox="0 0 36 24" aria-hidden="true"><polygon points="18,2 34,14 24,14 24,22 12,22 12,14 2,14" fill="#ffd400" stroke="#7a5a00" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
 <script>
 (function(){var t=document.getElementById('topBtn'),a=document.getElementById('agBtn');if(t)t.addEventListener('click',function(){var h=document.getElementById('pasthd');var cr=document.getElementById('cntRow');if(cr&&!cr.hidden)h=cr;window.scrollTo({top:(h&&!h.hidden)?h.getBoundingClientRect().top+window.scrollY-44:0,behavior:'smooth'})});if(a)a.addEventListener('click',function(){a.textContent='⏳ Aggiorno…';location.reload()})})();
 </script>
@@ -263,3 +263,4 @@ var c0=ls('aguaCod');if(c0){var cr0=document.getElementById('cntRow');if(cr0){cr
 
 
 </html>
+</body></html>
