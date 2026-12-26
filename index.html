@@ -255,7 +255,7 @@ else if(d.err==='codice-errato'){ls('aguaCod',null);if(e)e.textContent='Codice s
 else if(d.err==='troppi'){if(e)e.textContent='Troppi tentativi, riprova domani.'}
 else if(e)e.textContent='Errore, riprova.'}).catch(function(){if(e)e.textContent='Nessun collegamento.';else box('<p>Nessun collegamento.</p>')})}
 function apri(){var c=ls('aguaCod');if(c)leggi(c,false,null);else leggi('0000',false,null)}
-var c0=ls('aguaCod');if(c0){post('/s',{codice:c0,nuovo:0}).then(function(d){if(d._s!==200)return;var b=document.createElement('div');b.id='cntBadge';b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:9999;background:rgba(0,0,0,.72);color:#fff;font:12px system-ui,sans-serif;padding:5px 10px;border-radius:14px;max-width:80vw';b.textContent='\ud83d\udc41 '+d.oggi.tot+' oggi \u00b7 '+d.totale.tot+' totale';b.onclick=function(){mostra(d)};document.body.appendChild(b)}).catch(function(){})}
+var c0=ls('aguaCod');if(c0){post('/s',{codice:c0,nuovo:0}).then(function(d){if(d._s!==200)return;var b=document.createElement('div');b.id='cntBadge';b.style.cssText='margin-left:auto;margin-right:8px;background:rgba(0,0,0,.3);color:#fff;font:600 12px system-ui,sans-serif;padding:4px 9px;border-radius:12px;white-space:nowrap;cursor:pointer';b.textContent='\ud83d\udc41 '+d.oggi.tot+' oggi \u00b7 '+d.totale.tot+' totale';b.onclick=function(){mostra(d)};(document.getElementById('topBar')||document.body).appendChild(b)}).catch(function(){})}
 })();
 </script>
 
