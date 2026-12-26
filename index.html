@@ -98,13 +98,13 @@ h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:0 0 6px;font-weight:50
 #instHelp ol{margin:6px 0 0;padding-left:20px}
 #instHelp li{margin:4px 0}
 #agBtn{font:600 13px/1.2 Outfit,system-ui,sans-serif;color:#c2185b;background:transparent;border:1.5px solid #c2185b;border-radius:999px;padding:6px 14px;min-height:34px;cursor:pointer}
-body{padding-top:30px}
-#topBar{position:fixed;top:0;left:0;right:0;height:30px;z-index:9998;display:flex;align-items:center;justify-content:flex-start;background:linear-gradient(135deg,#c2185b,#ff6a1a);box-shadow:0 1px 4px rgba(0,0,0,.3)}
-#topBtn{font:600 13px/1 Outfit,system-ui,sans-serif;color:#fff;background:none;border:0;padding:0 12px;height:30px;cursor:pointer;white-space:nowrap}
+body{padding-top:44px}
+#topBar{position:fixed;top:0;left:0;right:0;height:44px;z-index:9998;display:flex;align-items:center;justify-content:center;position:fixed;background:linear-gradient(135deg,#c2185b,#ff6a1a);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+#topBtn{font:700 16px/1 Outfit,system-ui,sans-serif;color:#fff;background:none;border:0;padding:0 14px;height:44px;cursor:pointer;white-space:nowrap}
 </style>
 <div id="topBar"><button id="topBtn" type="button">⬆ Torna all'inizio</button></div>
 <script>
-(function(){var t=document.getElementById('topBtn'),a=document.getElementById('agBtn');if(t)t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});if(a)a.addEventListener('click',function(){a.textContent='⏳ Aggiorno…';location.reload()})})();
+(function(){var t=document.getElementById('topBtn'),a=document.getElementById('agBtn');if(t)t.addEventListener('click',function(){var h=document.getElementById('pasthd');window.scrollTo({top:(h&&!h.hidden)?h.getBoundingClientRect().top+window.scrollY-44:0,behavior:'smooth'})});if(a)a.addEventListener('click',function(){a.textContent='⏳ Aggiorno…';location.reload()})})();
 </script>
 <style>
 main{max-width:720px;margin:0 auto;padding:8px 12px 48px}
@@ -171,7 +171,7 @@ if(!rows.some(s=>s.d>=today)){L.textContent='Nessuna serata in elenco da oggi in
 const qi=document.getElementById('q'),qn=document.getElementById('qn');
 function runQ(){const t=norm(qi.value).split(/\s+/).filter(Boolean);let n=0;document.querySelectorAll('.row').forEach(r=>{const ok=t.every(w=>(r.dataset.k||'').includes(w));r.hidden=!ok;if(ok)n++;});document.querySelectorAll('.grp').forEach(g=>{g.hidden=![...g.children].some(r=>!r.hidden);});const hd=document.getElementById('pasthd');if(hd&&P.children.length){hd.hidden=t.length>0&&![...P.querySelectorAll('.row')].some(r=>!r.hidden);}qn.textContent=t.length?(n?(n===1?'1 serata trovata':n+' serate trovate'):'Nessuna serata trovata'):'';}
 qi.addEventListener('input',runQ);
-if(P.children.length){const hd=document.getElementById('pasthd');hd.hidden=false;try{history.scrollRestoration='manual'}catch(e){}const go=()=>window.scrollTo(0,hd.getBoundingClientRect().top+window.scrollY);go();setTimeout(go,300);window.addEventListener('load',go);}
+if(P.children.length){const hd=document.getElementById('pasthd');hd.hidden=false;try{history.scrollRestoration='manual'}catch(e){}const go=()=>window.scrollTo(0,hd.getBoundingClientRect().top+window.scrollY-44);go();setTimeout(go,300);window.addEventListener('load',go);}
 }
 </script>
 <script>
@@ -255,7 +255,7 @@ else if(d.err==='codice-errato'){ls('aguaCod',null);if(e)e.textContent='Codice s
 else if(d.err==='troppi'){if(e)e.textContent='Troppi tentativi, riprova domani.'}
 else if(e)e.textContent='Errore, riprova.'}).catch(function(){if(e)e.textContent='Nessun collegamento.';else box('<p>Nessun collegamento.</p>')})}
 function apri(){var c=ls('aguaCod');if(c)leggi(c,false,null);else leggi('0000',false,null)}
-var c0=ls('aguaCod');if(c0){post('/s',{codice:c0,nuovo:0}).then(function(d){if(d._s!==200)return;var b=document.createElement('div');b.id='cntBadge';b.style.cssText='margin-left:auto;margin-right:8px;background:rgba(0,0,0,.3);color:#fff;font:600 12px system-ui,sans-serif;padding:4px 9px;border-radius:12px;white-space:nowrap;cursor:pointer';b.textContent='\ud83d\udc41 '+d.oggi.tot+' oggi \u00b7 '+d.totale.tot+' totale';b.onclick=function(){mostra(d)};(document.getElementById('topBar')||document.body).appendChild(b)}).catch(function(){})}
+var c0=ls('aguaCod');if(c0){post('/s',{codice:c0,nuovo:0}).then(function(d){if(d._s!==200)return;var b=document.createElement('div');b.id='cntBadge';b.style.cssText='position:absolute;right:8px;top:10px;background:rgba(0,0,0,.3);color:#fff;font:600 12px system-ui,sans-serif;padding:4px 9px;border-radius:12px;white-space:nowrap;cursor:pointer';b.textContent='\ud83d\udc41 '+d.oggi.tot+' oggi \u00b7 '+d.totale.tot+' totale';b.onclick=function(){mostra(d)};(document.getElementById('topBar')||document.body).appendChild(b)}).catch(function(){})}
 })();
 </script>
 
