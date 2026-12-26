@@ -182,6 +182,7 @@ if(!box||!btn)return;
 var ua=navigator.userAgent||'';
 var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 var isAndroid=/Android/.test(ua);
+var okBrowser=isIOS?(/Safari\//.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|FBAN|FBAV|FB_IAB|Instagram|Line\/|; wv\)/.test(ua)):(/Chrome\//.test(ua)&&!/EdgA|OPR\/|SamsungBrowser|Firefox|FBAN|FBAV|FB_IAB|Instagram|; wv\)|DuckDuckGo|YaBrowser/.test(ua));
 var onSite=location.hostname==='agualatinobologna.github.io';
 var standalone=false;
 try{standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}catch(e){}
@@ -191,7 +192,7 @@ if(standalone){try{localStorage.setItem('aguaInst','1')}catch(e){}return}
 if(had){box.hidden=true;return}
 var deferred=null;
 if(onSite&&'serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
-function show(){if(!had)box.hidden=false}
+function show(){if(!had&&okBrowser)box.hidden=false}
 var ph=document.getElementById('pasthd'),top_=document.getElementById('instTop'),hdr=document.querySelector('header.top'),acts=document.getElementById('acts');
 function place(){if(!ph||!top_||!hdr||!acts)return;var t=!ph.hidden;if(t&&acts.parentNode!==top_)top_.appendChild(acts);else if(!t&&acts.parentNode!==hdr)hdr.appendChild(acts)}
 if(ph&&window.MutationObserver){new MutationObserver(place).observe(ph,{attributes:true,attributeFilter:['hidden']})}
