@@ -209,7 +209,47 @@ if(navigator.share){navigator.share({title:'Agua Latino Bologna',text:tx,url:u})
 else{var ok=function(){sh.textContent='✅ Link copiato';setTimeout(function(){sh.textContent='📤 Condividi'},2500)};
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){window.prompt('Copia il link:',u)})}else{window.prompt('Copia il link:',u)}}})})();
 </script>
+<script>
+(function(){
+var W='https://agua-contatore.allesurf.workers.dev',SITE='https://agualatinobologna.github.io';
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function post(p,o){return fetch(W+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
+/* conteggio */
+try{
+if(location.origin===SITE&&!ls('aguaMe')&&!sessionStorage.getItem('aguaV')){
+var q=location.search,rf=document.referrer||'',s='dir';
+if(/[?&]da=fb/.test(q)||/[?&]fbclid=/.test(q)||/facebook\.com|fb\.com/.test(rf))s='fb';
+else if(/[?&]da=wa/.test(q))s='wa';
+sessionStorage.setItem('aguaV','1');
+fetch(W+'/v',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({src:s}),keepalive:true}).catch(function(){});
+}}catch(e){}
+/* pannello privato: 5 tocchi in 3 secondi su "Aggiornato" */
+var u=document.getElementById('upd');if(!u)return;
+var tt=[];
+u.addEventListener('click',function(){var n=Date.now();tt.push(n);tt=tt.filter(function(x){return n-x<3000});if(tt.length>=5){tt=[];apri()}});
+function box(h){var o=document.getElementById('cntBox');if(!o){o=document.createElement('div');o.id='cntBox';o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px;font-family:system-ui,sans-serif';document.body.appendChild(o)}
+o.innerHTML='<div style="background:#fff;color:#222;border-radius:14px;padding:16px;max-width:380px;width:100%;max-height:90vh;overflow:auto;font-size:15px">'+h+'<div style="text-align:center;margin-top:12px"><button id="cntX" style="padding:8px 22px;border:0;border-radius:8px;background:#444;color:#fff;font-size:15px">Chiudi</button></div></div>';
+document.getElementById('cntX').onclick=function(){o.remove()};return o}
+function riga(n,a){return '<tr><td style="padding:3px 6px">'+n+'</td><td style="padding:3px 6px;text-align:right"><b>'+a.tot+'</b></td><td style="padding:3px 6px;text-align:right">'+a.fb+'</td><td style="padding:3px 6px;text-align:right">'+a.wa+'</td><td style="padding:3px 6px;text-align:right">'+a.dir+'</td></tr>'}
+function mostra(d){
+var gg='';d.giorni.forEach(function(x){var p=x.g.split('-');gg+='<tr><td style="padding:2px 6px">'+p[2]+'/'+p[1]+'</td><td style="padding:2px 6px;text-align:right">'+x.n+'</td></tr>'});
+box('<h3 style="margin:0 0 8px">Visite al sito</h3><table style="width:100%;border-collapse:collapse"><tr style="color:#666;font-size:13px"><td></td><td style="text-align:right;padding:3px 6px">Totale</td><td style="text-align:right;padding:3px 6px">Facebook</td><td style="text-align:right;padding:3px 6px">WhatsApp</td><td style="text-align:right;padding:3px 6px">Altro</td></tr>'+riga('Oggi',d.oggi)+riga('Questo mese',d.mese)+riga('Da sempre',d.totale)+'</table><h4 style="margin:12px 0 4px">Ultimi giorni</h4><table style="width:100%;border-collapse:collapse">'+gg+'</table><p style="font-size:12px;color:#666;margin:10px 0 0">Conta le aperture della pagina, non le persone. Le visite fatte da questo telefono non vengono contate. Per contare un link da Facebook aggiungi <b>?da=fb</b> in fondo al link, da WhatsApp <b>?da=wa</b>.</p>')}
+function chiedi(msg,nuovo){
+var o=box('<h3 style="margin:0 0 8px">Contatore</h3><p style="margin:0 0 8px">'+msg+'</p><input id="cntC" type="password" autocomplete="off" style="width:100%;box-sizing:border-box;padding:9px;font-size:16px;border:1px solid #999;border-radius:8px"'+'>'+(nuovo?'<input id="cntC2" type="password" autocomplete="off" placeholder="Ripeti il codice" style="width:100%;box-sizing:border-box;padding:9px;font-size:16px;border:1px solid #999;border-radius:8px;margin-top:8px">':'')+'<div style="text-align:center;margin-top:10px"><button id="cntOk" style="padding:8px 22px;border:0;border-radius:8px;background:#0a7;color:#fff;font-size:15px">Apri</button></div><p id="cntE" style="color:#c00;margin:8px 0 0"></p>');
+document.getElementById('cntOk').onclick=function(){var c=document.getElementById('cntC').value,e=document.getElementById('cntE');
+if(c.length<4){e.textContent='Almeno 4 caratteri.';return}
+if(nuovo&&c!==document.getElementById('cntC2').value){e.textContent='I due codici non sono uguali.';return}
+leggi(c,nuovo,e)}}
+function leggi(c,nuovo,e){post('/s',{codice:c,nuovo:nuovo?1:0}).then(function(d){
+if(d._s===200){ls('aguaCod',c);ls('aguaMe','1');mostra(d)}
+else if(d.err==='nessun-codice'){chiedi('Prima volta: scegli un codice (almeno 4 caratteri) e ripetilo. Solo tu potrai vedere le visite.',true)}
+else if(d.err==='codice-errato'){ls('aguaCod',null);if(e)e.textContent='Codice sbagliato.';else chiedi('Codice sbagliato. Riprova.')}
+else if(d.err==='troppi'){if(e)e.textContent='Troppi tentativi, riprova domani.'}
+else if(e)e.textContent='Errore, riprova.'}).catch(function(){if(e)e.textContent='Nessun collegamento.';else box('<p>Nessun collegamento.</p>')})}
+function apri(){var c=ls('aguaCod');if(c)leggi(c,false,null);else leggi('0000',false,null)}
+})();
+</script>
+
 
 
 </html>
-</body></html>
