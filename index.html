@@ -88,7 +88,7 @@ h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:0 0 6px;font-weight:50
 <header class="top">
 <h2 class="hb-sub">Dove si balla Salsa e Bachata intorno a Bologna</h2>
 <p class="meta">Serate entro circa 100 km, in ordine di data. Tocca una serata per i dettagli. <span id="upd"></span></p>
-<div id="acts"><div id="inst" hidden><button id="instBtn" type="button">📲 <span id="instTxt">Salva come app</span></button></div><button id="shBtn" type="button">📤 Condividi</button><div id="instHelp" hidden></div></div>
+<div id="acts"><div id="inst" hidden><button id="instBtn" type="button">📲 <span id="instTxt">Salva come app</span></button></div><button id="shBtn" type="button">📤 Condividi</button><button id="agBtn" type="button">🔄 Aggiorna</button><div id="instHelp" hidden></div></div>
 </header>
 <style>
 #acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 2px}#instTop{max-width:720px;margin:0 auto}#instTop #acts{margin:0 0 6px}#shBtn{font:600 13px/1.2 Outfit,system-ui,sans-serif;color:#c2185b;background:transparent;border:1.5px solid #c2185b;border-radius:999px;padding:6px 14px;min-height:34px;cursor:pointer}#instHelp{flex-basis:100%}
@@ -97,7 +97,15 @@ h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:0 0 6px;font-weight:50
 #instHelp{max-width:420px;margin:12px auto 0;text-align:left;font-size:15px;line-height:1.5;color:var(--ink);background:light-dark(#fff,#221e24);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 #instHelp ol{margin:6px 0 0;padding-left:20px}
 #instHelp li{margin:4px 0}
+#agBtn{font:600 13px/1.2 Outfit,system-ui,sans-serif;color:#c2185b;background:transparent;border:1.5px solid #c2185b;border-radius:999px;padding:6px 14px;min-height:34px;cursor:pointer}
+body{padding-top:30px}
+#topBar{position:fixed;top:0;left:0;right:0;height:30px;z-index:9998;display:flex;align-items:center;justify-content:flex-start;background:linear-gradient(135deg,#c2185b,#ff6a1a);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+#topBtn{font:600 13px/1 Outfit,system-ui,sans-serif;color:#fff;background:none;border:0;padding:0 12px;height:30px;cursor:pointer;white-space:nowrap}
 </style>
+<div id="topBar"><button id="topBtn" type="button">⬆ Torna all'inizio</button></div>
+<script>
+(function(){var t=document.getElementById('topBtn'),a=document.getElementById('agBtn');if(t)t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});if(a)a.addEventListener('click',function(){a.textContent='⏳ Aggiorno…';location.reload()})})();
+</script>
 <style>
 main{max-width:720px;margin:0 auto;padding:8px 12px 48px}
 .grp{border-radius:14px;margin:0 0 10px;padding:2px 8px}
